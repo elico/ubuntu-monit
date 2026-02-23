@@ -1,0 +1,16 @@
+services:
+  monit:
+    build: .
+    container_name: monit-service
+    ports:
+      - "2812:2812"
+    volumes:
+      - ./monitrc:/etc/monitrc:ro
+      - ./configs:/etc/monit.d
+      - monit_data:/var/lib/monit
+    restart: always
+    environment:
+      - TZ=Asia/Jerusalem
+volumes:
+  monit_data:
+

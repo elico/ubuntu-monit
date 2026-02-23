@@ -1,0 +1,9 @@
+set daemon 30          # Check services every 30 seconds
+set log syslog
+
+# Configure the Web Interface (Optional but helpful)
+set httpd port 2812
+    allow admin:monit  # Change these credentials!
+
+# This is the "Dynamic" part you requested
+include /etc/monit.d/*
